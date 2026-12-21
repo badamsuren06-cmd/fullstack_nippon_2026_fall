@@ -14,6 +14,22 @@ def check():
     if os.environ["FORK"] == "false" and not any(p.startswith(b"students/") for p in changes):
         print("Course maintenance PR. No student submissions changed.")
         return
+    from week12 import FILES, validate
+    folder = f"students/{os.environ['AUTHOR']}/week12/tuesday/"
+    if any(p.startswith(folder.encode()) for p in changes):
+        if set(changes) != {(folder + name).encode() for name in FILES}:
+            sys.exit(f"Submit only {', '.join(FILES)} in {folder}")
+        files = {}
+        for name in FILES:
+            path = folder + name
+            obj = f"{target}:{path}"
+            if (not git("ls-tree", target, "--", path).startswith(b"100644 blob ")
+                    or int(git("cat-file", "-s", obj)) > 65536):
+                sys.exit(f"Expected regular file up to 64 KiB: {name}")
+            files[name] = git("show", obj).decode("utf8")
+        validate(files)
+        return
+
     path = f"students/{os.environ['AUTHOR']}/exercise_01/answer.js"
     if changes != [path.encode()]:
         sys.exit(f"Change only {path}. Check your branch and GitHub username.")
