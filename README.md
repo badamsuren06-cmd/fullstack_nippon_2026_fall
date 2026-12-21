@@ -49,4 +49,6 @@ in sync with the required check. See [GitHub branch protection](https://docs.git
 
 ## Week 12
 
+[Monday · W12D01 · PostgreSQL](exercises/week12/monday/README.md)
+
 [Tuesday · W12D02 · Номын сангийн каталог](exercises/week12/tuesday/README.md)
