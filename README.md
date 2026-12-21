@@ -46,3 +46,7 @@ a disposable container and uses the base branch's [tests](exercises/exercise_01/
 Public tests are feedback, not proof of authorship. Teachers must inspect
 changes to workflows and tests before merging. Keep the workflow job name
 in sync with the required check. See [GitHub branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+
+## Week 12
+
+[Tuesday · W12D02 · Номын сангийн каталог](exercises/week12/tuesday/README.md)
