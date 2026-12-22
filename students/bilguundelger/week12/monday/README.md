@@ -1,0 +1,14 @@
+# W12D01
+
+![PostgreSQL](version.png)
+![ERD](erd.png)
+
+- 5D — Аль команд яагаад алдаа өгсөн бэ? Сүүлийн номын id яагаад ийм утгатай болсон бэ? 
+ * Мөрийн тоо - 4
+ * нийт минут - 12
+ * хамгийн удаан үйлчлүүлсэн хүн - Болд
+ * -5 минутын туршилтын үр дүнг бич - SQL Error [23514]: ERROR: new row for relation "sale" violates check constraint "sale_minutes_check"
+  Detail: Failing row contains (7, TeaCustomer, Сараа, -5).
+
+- CSV — Мөрийн тоо, нийт минут, хамгийн удаан үйлчлүүлсэн хүн, -5 минутын туршилтын үр дүнг бич. 
+- Багийн GitHub холбоос болон өөрийн issue 
