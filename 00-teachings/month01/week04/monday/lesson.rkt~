@@ -1,0 +1,22 @@
+;; The first three lines of this file were inserted by DrRacket. They record metadata
+;; about the language level of this file in a form that our tools can easily process.
+#reader(lib "htdp-beginner-reader.ss" "lang")((modname lesson) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
+(define-struct book (title author pages))
+;; A Book is (make-book String String Number)
+;; title  : номын нэр
+;; author : зохиолч
+;; pages  : хуудасны тоо
+
+(define b1 (make-book "Harry Potter" "Rowling" 320))
+(define b2 (make-book "Бяцхан ханхүү" "Exupéry" 96))
+(define b3 (make-book "Нууц товчоо" "Тодорхойгүй" 300))
+
+;; Template
+(book-title b2)
+
+
+(define p (make-posn 3 4))   ; constructor: шинэ posn үүсгэнэ
+(posn-x p)                   ; selector → 3
+(posn-y p)                   ; selector → 4
+(posn? p)                    ; predicate → #true
+(posn? 3)                    ; → #false
