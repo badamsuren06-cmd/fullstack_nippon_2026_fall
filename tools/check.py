@@ -14,31 +14,40 @@ def check():
     if os.environ["FORK"] == "false" and not any(p.startswith(b"students/") for p in changes):
         print("Course maintenance PR. No student submissions changed.")
         return
-    day = "tuesday"
-    if any(p.startswith(f"students/{os.environ['AUTHOR']}/week12/monday/".encode()) for p in changes):
-        day = "monday"
+    prefix = f"students/{os.environ['AUTHOR']}/week12/"
+    days = [day for day in ("monday", "tuesday", "wednesday", "thursday", "friday")
+            if any(p.startswith(f"{prefix}{day}/".encode()) for p in changes)]
+    if len(days) != 1:
+        sys.exit(f"Submit exactly one day under {prefix}")
+    day = days[0]
+    if day == "monday":
         from monday import FILES, validate
-    else:
+    elif day == "tuesday":
         from week12 import FILES, validate
-    folder = f"students/{os.environ['AUTHOR']}/week12/{day}/"
-    if any(p.startswith(folder.encode()) for p in changes):
-        if set(changes) != {(folder + name).encode() for name in FILES}:
-            sys.exit(f"Submit only {', '.join(FILES)} in {folder}")
-        files = {}
-        for name in FILES:
-            path = folder + name
-            obj = f"{target}:{path}"
-            limit = 2097152 if name.endswith(".png") else 65536
-            if (not git("ls-tree", target, "--", path).startswith(b"100644 blob ")
-                    or int(git("cat-file", "-s", obj)) > limit):
-                sys.exit(f"Expected regular file up to {limit} bytes: {name}")
-            data = git("show", obj)
-            files[name] = data if name.endswith(".png") else data.decode("utf8")
-        validate(files)
-        return
+    else:
+        import pages
+        FILES = pages.FILES[day]
+        def validate(files):
+            pages.validate(day, files)
+    folder = prefix + day + "/"
+    if set(changes) != {(folder + name).encode() for name in FILES}:
+        sys.exit(f"Submit only {', '.join(FILES)} in {folder}")
+    files = {}
+    for name in FILES:
+        path = folder + name
+        obj = f"{target}:{path}"
+        limit = 2097152 if name.endswith(".png") else 65536
+        if (not git("ls-tree", target, "--", path).startswith(b"100644 blob ")
+                or int(git("cat-file", "-s", obj)) > limit):
+            sys.exit(f"Expected regular file up to {limit} bytes: {name}")
+        data = git("show", obj)
+        files[name] = data if name.endswith(".png") else data.decode("utf8")
+    validate(files)
 
-    sys.exit("Submit one Week 12 assignment under students/YOUR_LOGIN/week12/monday/ or tuesday/.")
 
 
 if __name__ == "__main__":
-    check()
+    try:
+        check()
+    except ValueError as error:
+        sys.exit(str(error))
