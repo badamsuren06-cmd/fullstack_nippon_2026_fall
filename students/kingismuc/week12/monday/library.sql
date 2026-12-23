@@ -1,0 +1,25 @@
+DROP TABLE IF EXISTS book;
+DROP TABLE IF EXISTS author;
+
+CREATE TABLE author (
+    id   SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+
+CREATE TABLE book (
+    id        SERIAL PRIMARY KEY,
+    title     VARCHAR(200) NOT NULL,
+    year      INTEGER,
+    borrowed  BOOLEAN NOT NULL DEFAULT FALSE,
+    author_id INTEGER NOT NULL REFERENCES author(id)
+);
+
+INSERT INTO author (name) VALUES ('Ганбат'), ('Сараа');
+INSERT INTO book (title, year, author_id) VALUES
+    ('Цагаан сар', 1998, 1),
+    ('Хөх морь', 2005, 2),
+    ('Говийн зам', 2012, 1);
+
+SELECT * FROM author;
+SELECT * FROM book;
