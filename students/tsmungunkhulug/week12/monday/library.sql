@@ -23,14 +23,7 @@ INSERT INTO author (name) VALUES ('Ганбат'), ('Сараа'), ('Номин'
 INSERT INTO book (title, year, borrowed, author_id) VALUES
     ('Цагаан сар',   1998, FALSE, 1),
     ('Хөх морь',     2005, FALSE, 2),
-    ('Говийн зам',   2012, FALSE, 1),
-    ('Тал нутаг',    2020, TRUE,  2),
-    ('Хөх тэнгэр',   1987, TRUE,  3),
-    ('Алтан намар',  2015, FALSE, 3),
-    ('Хар сүүдэр',   NULL, FALSE, 4),   -- он нь мэдэгдэхгүй
-    ('Цагаан шувуу', 2001, TRUE,  1),
-    ('Нарны зам',    2019, FALSE, 4),
-    ('Говийн шөнө',  1995, FALSE, 3);
+    ('Говийн зам',   2012, FALSE, 1);
 
 SELECT * FROM author;
 SELECT * FROM book;
