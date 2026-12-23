@@ -13,8 +13,8 @@ CREATE TABLE sale (
 
 -- TODO 2: замыг өөрийн файлын замаар соль.
 -- CSV-ийн эхний мөр гарчиг бол: WITH (FORMAT csv, HEADER true)
-COPY sale (customer_type, name, minutes)
-FROM '/Users/yourname/Downloads/sales.csv' WITH (FORMAT csv);
+-- COPY sale (customer_type, name, minutes)
+-- FROM '/Users/yourname/Downloads/sales.csv' WITH (FORMAT csv);
 
 -- TODO 3: шалга
 SELECT count(*) FROM sale;
