@@ -2,10 +2,10 @@
 
 ## Таамаглал ба бодит үр дүн
 - 3B (WHERE) - year < 2010
-- 3D (NULL) —
-- 4B (ORDER BY, LIMIT) —
-- 4C (COUNT) —
-- 6B (HTML бүтэц) —
+- 3D (NULL) — null tai yeariig tootsohgui orhino
+- 4B (ORDER BY, LIMIT) — order by aar medeelliig asc ymu desc hiij bolno limit ni limit zaaj ugc medeelel ter limit hurtel l haruulna
+- 4C (COUNT) — muriig tooldog heseg
+- 6B (HTML бүтэц) — li tr th awsan
 
 ## Шалгалт
 TODO
