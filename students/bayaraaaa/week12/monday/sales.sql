@@ -27,5 +27,6 @@ SELECT * FROM sale ORDER BY minutes DESC;
 -- TODO 4: дүрэм хамгаалж байгаа эсэхийг үз — энэ нь ажиллах ЁСГҮЙ:
 --   INSERT INTO sale (customer_type, name, minutes) VALUES ('TeaCustomer', 'Сараа', -5);
 INSERT INTO sale (customer_type, name, minutes) VALUES ('TeaCustomer', 'Сараа', -5);
-
+    -- SQL Error [23514]: ERROR: new row for relation "sale" violates check constraint "sale_minutes_check"
+    -- Detail: Failing row contains (6, TeaCustomer, Сараа, -5).
 SELECT version(); 
