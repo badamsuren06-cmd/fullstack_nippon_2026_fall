@@ -28,11 +28,6 @@ create TABLE sale (
     minutes INTEGER not null check (minutes > 0)
 );
 
- INSERT into sale.csv(
-    COPY sale (customer_type, name minutes)
-    FROM '/Users/та/…/sql/sales.csv' WITH (FORMAT csv);
-);
-
 SELECT count(*) FROM sale;
 --   SELECT * FROM sale ORDER BY minutes DESC;
 
