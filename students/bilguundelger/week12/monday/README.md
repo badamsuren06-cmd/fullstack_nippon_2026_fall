@@ -5,7 +5,7 @@
 
 - 5D — Аль команд яагаад алдаа өгсөн бэ? Сүүлийн номын id яагаад ийм утгатай болсон бэ? 
  * Мөрийн тоо - 4
- * нийт минут - 12
+ * нийт минут - 10
  * хамгийн удаан үйлчлүүлсэн хүн - Болд
  * -5 минутын туршилтын үр дүнг бич - SQL Error [23514]: ERROR: new row for relation "sale" violates check constraint "sale_minutes_check"
   Detail: Failing row contains (7, TeaCustomer, Сараа, -5).
