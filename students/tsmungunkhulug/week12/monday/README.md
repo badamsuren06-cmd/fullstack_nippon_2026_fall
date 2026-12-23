@@ -4,7 +4,11 @@
 ![ERD](erd.png)
 
 - 5D — Аль команд яагаад алдаа өгсөн бэ? Сүүлийн номын id яагаад ийм утгатай болсон бэ?
-- 
+- 3 uulaa aldaa ugsun 
+- INSERT INTO book (title, author_id) VALUES ('Туршилт', 999); id 999 baij bolohgui
+- INSERT INTO book (author_id) VALUES (1); title null baij bolohgui
+-INSERT INTO book (title, year, author_id) VALUES ('Тал нутаг', 2020, 2) RETURNING id; year gedeg ni "year" iim baih ystoi 
+- 3 nom baigaa ucraas 3 bolson
 - CSV — Мөрийн тоо, нийт минут, хамгийн удаан үйлчлүүлсэн хүн, -5 минутын туршилтын үр дүнг бич.
     * muriin too - 4
     * niit minute - 10
