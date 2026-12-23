@@ -109,7 +109,6 @@ git commit -m "W12D01 library and sales"
 git push -u origin w12_d01_library
 ```
 
-
 Зөвхөн library.sql, sales.sql, README.md, version.png, erd.png гэсэн таван файл илгээ. Зураг тус бүр 2 MiB, бусад файл тус бүр 64 KiB хүртэл байна.
 
 GitHub → Compare & pull request → iCode-Academy/fullstack_nippon_2026_fall-ийн main руу **[W12D01] YOUR_LOGIN - Library** нэртэй PR нээ. Exercise tests унавал засвараа ижил салбарт commit хийгээд git push ажиллуул. PR холбоосоо LMS-д оруул. Багш зураг, тайлбар, хүснэгтийн бүтцийг хянаж нэгтгэнэ.
