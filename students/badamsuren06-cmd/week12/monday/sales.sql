@@ -30,6 +30,3 @@ create TABLE sale (
 
 SELECT count(*) FROM sale;
 --   SELECT * FROM sale ORDER BY minutes DESC;
-
-INSERT into sale (
-    customer_type, name, minutes) VALUES ('teaCustomer', 'Сараа', -5);
