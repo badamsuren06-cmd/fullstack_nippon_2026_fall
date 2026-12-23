@@ -21,7 +21,7 @@ CREATE TABLE book (
     title VARCHAR(100) NOT null,
     year INTEGER,
     borrowed BOOLEAN not null default false,
-    author_id INTEGER not null references aoutor(id)
+    author_id INTEGER not null references author(id)
 );
 
 INSERT INTO author (name) VALUES ('Ганбат'), ('Сараа'), ('Номин');
