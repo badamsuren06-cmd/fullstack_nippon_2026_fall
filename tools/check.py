@@ -11,6 +11,7 @@ def git(*args):
 def check():
     target = os.environ["GITHUB_SHA"]
     changes = git("diff", "--no-renames", "--name-only", "-z", "HEAD", target).split(b"\0")[:-1]
+    changes = [p for p in changes if p.rsplit(b"/", 1)[-1] != b".DS_Store"]
     if os.environ["FORK"] == "false" and not any(p.startswith(b"students/") for p in changes):
         print("Course maintenance PR. No student submissions changed.")
         return
