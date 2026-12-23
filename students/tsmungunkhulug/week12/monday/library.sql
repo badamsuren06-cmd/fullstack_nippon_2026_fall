@@ -18,7 +18,7 @@ CREATE TABLE book (
     author_id INTEGER NOT NULL REFERENCES author(id)
 );
 
-INSERT INTO author (name) VALUES ('Ганбат'), ('Сараа'), ('Номин'), ('Болд');
+INSERT INTO author (name) VALUES ('Ганбат'), ('Сараа');
 
 INSERT INTO book (title, year, borrowed, author_id) VALUES
     ('Цагаан сар',   1998, FALSE, 1),

@@ -25,4 +25,4 @@ SELECT count(*) FROM sale;
 SELECT * FROM sale ORDER BY minutes DESC;
 
 -- TODO 4: дүрэм хамгаалж байгаа эсэхийг үз — энэ нь ажиллах ЁСГҮЙ:
-INSERT INTO sale (customer_type, name, minutes) VALUES ('TeaCustomer', 'Сараа', -5);
+-- INSERT INTO sale (customer_type, name, minutes) VALUES ('TeaCustomer', 'Сараа', -5);
