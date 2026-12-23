@@ -9,6 +9,5 @@
  * хамгийн удаан үйлчлүүлсэн хүн - Болд
  * -5 минутын туршилтын үр дүнг бич - SQL Error [23514]: ERROR: new row for relation "sale" violates check constraint "sale_minutes_check"
   Detail: Failing row contains (7, TeaCustomer, Сараа, -5).
-
-- CSV — Мөрийн тоо, нийт минут, хамгийн удаан үйлчлүүлсэн хүн, -5 минутын туршилтын үр дүнг бич. 
 - Багийн GitHub холбоос болон өөрийн issue 
+https://github.com/bilguundelger/fullstack_nippon_2026_fall
