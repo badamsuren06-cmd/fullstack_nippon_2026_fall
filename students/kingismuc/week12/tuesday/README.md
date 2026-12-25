@@ -1,14 +1,14 @@
 # W12D02
 
 ## Таамаглал ба бодит үр дүн
-- 3B (WHERE) —
-- 3D (NULL) —
-- 4B (ORDER BY, LIMIT) —
-- 4C (COUNT) —
-- 6B (HTML бүтэц) —
+- Хөх морь,Говийн зам,Тал нутаг,Алтан намар,Цагаан шувуу,Нарны зам
+- SELECT title FROM book WHERE year IS NULL; 
+- SELECT title, year FROM book WHERE year IS NOT NULL ORDER BY year DESC LIMIT 3;
+- 9
+- HTML бол вэб хуудасны бүтэц-ийг тодорхойлдог хэл юм.
 
 ## Шалгалт
-TODO
+https://github.com/kingismuc/fullstack_nippon_2026_fall
 
 ## Багийн ажил
-Өөрийн хүснэгтийн PR холбоос — TODO
+https://github.com/badamsuren06-cmd/team-adventure

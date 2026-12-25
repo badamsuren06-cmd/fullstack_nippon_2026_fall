@@ -25,7 +25,7 @@ cd ~/Desktop/student_exercises/fullstack_nippon_2026_fall
 git switch main
 git pull --ff-only origin main
 git switch -c w12_d02_catalog
-folder=students/YOUR_LOGIN/week12/tuesday
+folder=students/kingismuc/week12/tuesday
 mkdir -p "$folder"
 cp exercises/week12/tuesday/starter/* "$folder/"
 ```
