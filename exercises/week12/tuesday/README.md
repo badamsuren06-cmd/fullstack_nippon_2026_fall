@@ -9,19 +9,11 @@
 
 ## 1. Бэлтгэл
 
-[Ангийн санг](https://github.com/iCode-Academy/fullstack_nippon_2026_fall) нэг удаа Fork хий.
-Өмнө нь fork хийсэн бол GitHub дээр өөрийн сангийн Sync fork → Update branch дар.
-Анх удаа бол YOUR_LOGIN-ийг өөрийн GitHub нэрээр солиод Terminal эсвэл Git Bash дээр ажиллуул.
+GitHub дээр өөрийн fork-оо нээгээд **Sync fork → Update branch** дар.
+Даваа гарагт ашигласан `fullstack_nippon_2026_fall` хавтсандаа Terminal эсвэл Git Bash нээгээрэй.
+Өмнөх ажлаа хадгалаад `YOUR_LOGIN`-ийг GitHub хэрэглэгчийн нэрээрээ сольж, дараах командуудыг нэг нэгээр нь ажиллуулаарай.
 
 ```bash
-mkdir -p ~/Desktop/student_exercises
-git clone https://github.com/YOUR_LOGIN/fullstack_nippon_2026_fall.git ~/Desktop/student_exercises/fullstack_nippon_2026_fall
-```
-
-Өмнөх ажлаа хадгал. Дараах командыг нэг нэгээр ажиллуул. YOUR_LOGIN-ийг заавал солино.
-
-```bash
-cd ~/Desktop/student_exercises/fullstack_nippon_2026_fall
 git switch main
 git pull --ff-only origin main
 git switch -c w12_d02_catalog
