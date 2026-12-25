@@ -5,7 +5,10 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-import html5lib
+try:
+    import html5lib
+except ImportError:
+    raise SystemExit("Install html5lib first: python3 -m pip install html5lib")
 
 SEED = Path(__file__).resolve().parents[1] / "exercises/week12/library-3.sql"
 FILES = {
@@ -125,9 +128,21 @@ def validate(day, files):
     print(day, "HTML checks passed. SQL and observations require instructor review.")
 
 
+USAGE = "Usage: python3 tools/pages.py students/<login>/week12/<day>"
+
+
+def day_from_folder(folder):
+    day = Path(folder).name.lower()
+    if day not in FILES:
+        sys.exit(USAGE)
+    return day
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in FILES:
-        sys.exit("Usage: python3 tools/pages.py <wednesday|thursday|friday> students/<login>/week12/<day>")
-    day = sys.argv[1]
-    folder = Path(sys.argv[2])
+    if len(sys.argv) == 2:
+        day, folder = day_from_folder(sys.argv[1]), Path(sys.argv[1])
+    elif len(sys.argv) == 3 and sys.argv[1] in FILES:
+        day, folder = sys.argv[1], Path(sys.argv[2])
+    else:
+        sys.exit(USAGE)
     validate(day, {name: (folder / name).read_text(encoding="utf8") for name in FILES[day]})

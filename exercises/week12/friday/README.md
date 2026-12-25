@@ -44,7 +44,10 @@ join.sql
 README.md
 ```
 
+Python 3-аар төслийн үндсэн хавтсаас шалга (эхний удаад `python3 -m pip install html5lib`). Алдаа гарвал засаад дахин ажиллуул.
+
 ```bash
+python3 tools/pages.py "$folder"
 git add "$folder"
 git diff --cached --name-only
 git commit -m "W12D05 joins and personal catalog"
@@ -54,7 +57,5 @@ git push -u origin w12-d05
 `git diff --cached --name-only` нь зөвхөн дээрх файлуудыг `students/YOUR_LOGIN/week12/friday/` замаар харуулах ёстой. Өөр файл орсон бол `git restore --staged <файл>` хийж staging-ээс хас.
 
 GitHub → Compare & pull request. Base нь iCode-Academy/fullstack_nippon_2026_fall main, compare нь өөрийн `w12-d05`. Гарчиг — `[W12D05] YOUR_LOGIN — JOIN ба хувийн каталог`. Checks → Exercise tests хэсгийг үз. Алдаа гарвал ижил салбарт засвараа push хий. PR холбоосоо iCode-д илгээ.
-
-Файлуудаа урьдчилан шалгахыг хүсвэл репогийн эх хавтсаас `python3 tools/pages.py friday students/YOUR_LOGIN/week12/friday` ажиллуул (`pip install html5lib` шаардлагатай).
 
 Шалгагч HTML бүтэц, утга, холбоосыг шалгана. Каталогт Мягмарын дөрвөн зохиолч, 2010 оноос өмнөх номуудыг оноор өсөхөөр харуул. Хуудас бүр doctype, title, h1-тэй байна. Хүснэгтэд thead, tbody ашигла. SQL болон README хоосон эсэхийг шалгана. Багш SQL-ийн зөв байдал, тайлбар, хөтчийн харагдацыг үнэлнэ. Дэлгэцийн зураг болон багийн хувийн холбоосыг зөвхөн LMS-д өг. Нийтийн PR-д хувийн мэдээлэл бүү оруул.
