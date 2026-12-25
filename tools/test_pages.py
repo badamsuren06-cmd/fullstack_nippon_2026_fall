@@ -21,6 +21,13 @@ class MarkupTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             table(doc, [["A", "2001"]])
 
+    def test_comments_are_ignored(self):
+        doc = self.page('<!-- -- name |\n -- ---+ --><table><thead><tr><th>Нэр</th><th>Он</th></tr></thead>'
+                        '<tbody><tr><td>A</td><td>2000</td></tr></tbody></table>')
+        table(doc, [["A", "2000"]])
+        with self.assertRaises(ValueError):
+            self.page('<!-- unclosed comment')
+
     def test_links_and_ids(self):
         doc = self.page('<a href="./a.html">A</a>')
         link(doc, "a.html")

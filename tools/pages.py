@@ -1,5 +1,7 @@
 """Check submitted markup as data. Only the trusted course seed is run."""
+import re
 import sqlite3
+import sys
 from contextlib import closing
 from pathlib import Path
 
@@ -23,6 +25,7 @@ def text(node):
 
 
 def parse(source):
+    source = re.sub(r"<!--.*?-->", "", source, flags=re.S)
     parser = html5lib.HTMLParser(namespaceHTMLElements=False)
     doc = parser.parse(source)
     if parser.errors:
@@ -120,3 +123,11 @@ def validate(day, files):
         except ValueError as error:
             raise ValueError(f"{name}: {error}") from error
     print(day, "HTML checks passed. SQL and observations require instructor review.")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3 or sys.argv[1] not in FILES:
+        sys.exit("Usage: python3 tools/pages.py <wednesday|thursday|friday> students/<login>/week12/<day>")
+    day = sys.argv[1]
+    folder = Path(sys.argv[2])
+    validate(day, {name: (folder / name).read_text(encoding="utf8") for name in FILES[day]})
