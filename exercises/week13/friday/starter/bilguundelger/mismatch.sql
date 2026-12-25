@@ -1,0 +1,1 @@
+-- TODO — 2B (SELECT + IS NULL), 3A–3C туршилт. ★ нэмэлтийг README-с үз.
