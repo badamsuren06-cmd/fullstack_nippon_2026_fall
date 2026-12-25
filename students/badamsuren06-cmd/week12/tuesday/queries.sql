@@ -1,2 +1,11 @@
 -- 2010 оноос өмнөх номын нэр, оныг оноор нь өсөх дарааллаар харуулах нэг SELECT бич.
-SELECT title,  "year" FROM book where "year" < 2010 order by "year" asc;
+Хөх тэнгэр      1987
+Говийн шөнө     1995
+Цагаан сар      1998
+Цагаан шувуу    2001
+Хөх морь        2005
+
+SELECT title, "year"
+FROM book
+WHERE "year" < 2010
+ORDER BY "year" ASC;
