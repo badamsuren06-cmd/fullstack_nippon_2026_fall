@@ -1,0 +1,1 @@
+-- TODO — GROUP BY (зохиолч) + HAVING; ★ нэмэлтийг README-с үз.

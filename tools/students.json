@@ -1,0 +1,68 @@
+{
+  "bayaraaaa": {
+    "tier": "c",
+    "seed": "exercises/week13/seeds/bayaraaaa.sql",
+    "history": [
+      {
+        "week": 13,
+        "tier": "c",
+        "from": "2027-01-04"
+      }
+    ]
+  },
+  "bilguundelger": {
+    "tier": "c",
+    "seed": "exercises/week13/seeds/bilguundelger.sql",
+    "history": [
+      {
+        "week": 13,
+        "tier": "c",
+        "from": "2027-01-04"
+      }
+    ]
+  },
+  "bayartsetseg0529": {
+    "tier": "b",
+    "seed": "exercises/week13/seeds/bayartsetseg0529.sql",
+    "history": [
+      {
+        "week": 13,
+        "tier": "b",
+        "from": "2027-01-04"
+      }
+    ]
+  },
+  "kingismuc": {
+    "tier": "b",
+    "seed": "exercises/week13/seeds/kingismuc.sql",
+    "history": [
+      {
+        "week": 13,
+        "tier": "b",
+        "from": "2027-01-04"
+      }
+    ]
+  },
+  "badamsuren06-cmd": {
+    "tier": "a",
+    "seed": "exercises/week13/seeds/badamsuren06-cmd.sql",
+    "history": [
+      {
+        "week": 13,
+        "tier": "a",
+        "from": "2027-01-04"
+      }
+    ]
+  },
+  "tsmungunkhulug": {
+    "tier": "a",
+    "seed": "exercises/week13/seeds/tsmungunkhulug.sql",
+    "history": [
+      {
+        "week": 13,
+        "tier": "a",
+        "from": "2027-01-04"
+      }
+    ]
+  }
+}

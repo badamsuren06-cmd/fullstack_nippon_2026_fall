@@ -26,7 +26,7 @@ def check():
         import week13
         FILES = week13.FILES[day]
         def validate(files):
-            week13.validate(day, files)
+            week13.validate(day, files, os.environ["AUTHOR"])
     elif day == "monday":
         from monday import FILES, validate
     elif day == "tuesday":
