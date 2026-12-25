@@ -1,6 +1,6 @@
 import unittest
 
-from pages import form, link, parse, table
+from pages import day_from_folder, form, link, parse, table
 
 
 class MarkupTests(unittest.TestCase):
@@ -20,6 +20,20 @@ class MarkupTests(unittest.TestCase):
         table(doc, [["A", "2000"]])
         with self.assertRaises(ValueError):
             table(doc, [["A", "2001"]])
+
+    def test_day_from_folder(self):
+        self.assertEqual(day_from_folder("students/bayaraaaa/week12/wednesday"), "wednesday")
+        self.assertEqual(day_from_folder("students/x/week12/thursday/"), "thursday")
+        for bad in ("students/x/week12/monday", "students/x/week12/tuesday", "notaday"):
+            with self.assertRaises(SystemExit):
+                day_from_folder(bad)
+
+    def test_comments_are_ignored(self):
+        doc = self.page('<!-- -- name |\n -- ---+ --><table><thead><tr><th>Нэр</th><th>Он</th></tr></thead>'
+                        '<tbody><tr><td>A</td><td>2000</td></tr></tbody></table>')
+        table(doc, [["A", "2000"]])
+        with self.assertRaises(ValueError):
+            self.page('<!-- unclosed comment')
 
     def test_links_and_ids(self):
         doc = self.page('<a href="./a.html">A</a>')

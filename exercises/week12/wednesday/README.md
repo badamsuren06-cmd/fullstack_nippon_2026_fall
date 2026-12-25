@@ -41,7 +41,10 @@ return-book.sql
 README.md
 ```
 
+Python 3-аар төслийн үндсэн хавтсаас шалга (эхний удаад `python3 -m pip install html5lib`). Алдаа гарвал засаад дахин ажиллуул.
+
 ```bash
+python3 tools/pages.py "$folder"
 git add "$folder"
 git diff --cached --name-only
 git commit -m "W12D03 transactions and book detail"

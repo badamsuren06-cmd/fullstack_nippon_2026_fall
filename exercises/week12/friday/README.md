@@ -33,7 +33,7 @@ done
 ```
 
 3. Хуудас бүрээс нөгөө хоёр руу шууд очих харьцангуй холбоос нэм (`catalog.html` ↔ `book-5.html` ↔ `search.html`). Номын мэдээлэл, хайлтын маягт, хүснэгтээ хэвээр хадгал. Хуудас бүрийг validator.w3.org дээр шалга.
-4. 2A–2E-ийн асуулгыг тайлбартай бич. `README.md` дотор 3A–3C-ийн үр дүн, 4A-ийн засвар, шалгасан холбоосууд. TODO тэмдэглэгээг арилга.
+4. `join.sql`-д 2A–2E-ийн асуулгыг тайлбартай бич. `README.md` дотор 3A–3C-ийн үр дүн, 4A-ийн засвар, шалгасан холбоосууд. TODO тэмдэглэгээг арилга.
 5. Зөвхөн дараах файлуудыг тухайн өдрийн хавтаст commit хийж push хий.
 
 ```text
@@ -44,7 +44,10 @@ join.sql
 README.md
 ```
 
+Python 3-аар төслийн үндсэн хавтсаас шалга (эхний удаад `python3 -m pip install html5lib`). Алдаа гарвал засаад дахин ажиллуул.
+
 ```bash
+python3 tools/pages.py "$folder"
 git add "$folder"
 git diff --cached --name-only
 git commit -m "W12D05 joins and personal catalog"
