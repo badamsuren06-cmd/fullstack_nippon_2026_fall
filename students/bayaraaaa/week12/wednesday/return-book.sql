@@ -15,19 +15,3 @@ COMMIT;
 --	-----+
 --	    2|
 
-BEGIN;
-	UPDATE book SET borrowed = TRUE;
-	SELECT COUNT(*) FROM book WHERE borrowed = TRUE;
-ROLLBACK;
-	SELECT COUNT(*) FROM book WHERE borrowed = TRUE;	
-
-BEGIN;
-	UPDATE book SET borrowed = TRUE WHERE id = 2;
-	INSERT INTO loan (book_id, member_id, days) VALUES (2, 9, 14);
-	SELECT COUNT(*) FROM loan;
-ROLLBACK;
-	SELECT borrowed FROM book WHERE id = 2;
-
-DELETE FROM author WHERE id = 4;
-DELETE FROM book WHERE id = 4;
-SELECT COUNT(*) FROM loan;
