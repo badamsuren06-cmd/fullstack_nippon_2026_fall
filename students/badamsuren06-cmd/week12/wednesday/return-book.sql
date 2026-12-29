@@ -6,3 +6,7 @@
  UPDATE book SET borrowed = FALSE WHERE id = 8;
  DELETE FROM loan  WHERE book_id = 8;
  COMMIT;
+
+ SELECT COUNT(*) FROM book WHERE borrowed = TRUE; 
+
+ SELECT COUNT(*) FROM loan; 
