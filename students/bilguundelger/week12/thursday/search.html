@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <title>Ном хайх — Номын сан</title>
+</head>
+<body>
+    <header>
+        <p><a href="catalog.html">← Каталог</a></p>
+        <h1>Ном хайх</h1>
+    </header>
+    <main>
+        <section id="search">
+            <h2>Хайлт</h2>
+
+            <form method="get">
+                <label for="title">Номын нэр:</label>
+                <input type="text" id="title" name="title">
+
+                <label for="author">Зохиолч:</label>
+                <select id="author" name="author">
+                    <option value="">Бүгд</option>
+                    <option value="1">Ганбат</option>
+                    <option value="2">Сараа</option>
+                    <option value="3">Номин</option>
+                    <option value="4">Болд</option>
+                </select>
+
+                <label for="status">Төлөв:</label>
+                <select id="status" name="status">
+                    <option value="">Бүгд</option>
+                    <option value="available">Байгаа</option>
+                    <option value="borrowed">Зээлэгдсэн</option>
+                </select>
+
+                <button type="submit">Хайх</button>
+            </form>
+        </section>
+
+        <section id="example">
+            <h2>Жишээ: Ганбатын «Цагаан»-аар эхэлсэн номууд</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Нэр</th>
+                        <th>Он</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Цагаан сар</td>
+                        <td>1998</td>
+                    </tr>
+                    <tr>
+                        <td>Цагаан шувуу</td>
+                        <td>2001</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
