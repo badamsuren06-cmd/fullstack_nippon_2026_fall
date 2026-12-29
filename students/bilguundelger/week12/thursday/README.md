@@ -18,4 +18,5 @@
 - 4C: IS NULL = 1 (Оюун), = '' = 1 (Гэрэл). NULL ба хоосон текст өөр.
 
 ## Өөрийн хайлт
-- Хаяг: search.html?title=…&author=…&status=…
+- Хаяг: search.html?title=&author=&status=borrowed
+- Үр дүн: (мөрийн тоо, номын нэр ба он)

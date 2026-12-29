@@ -1,16 +1,17 @@
-1 - Зөвхөн title, year баганыг сонгоно.
-2 - Нэрийн хайлт LIKE 'Эхлэл%' байна.
-3 - Том, жижиг үсгийг ялгана.
-4 - Хоосон параметр бол тухайн нөхцөлийг алгасна.
-5 - Бүх асуулгын төгсгөлд ORDER BY year байна.
+-- Зөвхөн title, year. Нэрийн хайлт LIKE 'Эхлэл%' (том, жижиг үсэг ялгана).
+-- Хоосон параметрийн нөхцөлийг алгасна. ORDER BY year.
 
--- (А)	?title=Говийн&author=&status=	2
-SELECT count(*) FROM book WHERE title LIKE 'Говийн%';
--- (Б)	?title=&author=2&status=available	1
-SELECT count(*) FROM book WHERE author_id = 2 AND borrowed = FALSE;
--- (В)	?title=Цагаан&author=1&status=	2
-SELECT count(*) FROM book WHERE title LIKE 'Цагаан%' AND author_id = 1;
--- (Г)	?title=Хөх&author=3&status=borrowed	1
-SELECT count(*) FROM book WHERE title LIKE 'Хөх%' AND author_id = 3 AND borrowed = TRUE;
+-- А: search.html?title=Говийн&author=&status=  (2)
+SELECT title, year FROM book WHERE title LIKE 'Говийн%' ORDER BY year;
 
+-- Б: search.html?title=&author=2&status=available  (1)
+SELECT title, year FROM book WHERE author_id = 2 AND borrowed = FALSE ORDER BY year;
+
+-- В: search.html?title=Цагаан&author=1&status=  (2)
 SELECT title, year FROM book WHERE title LIKE 'Цагаан%' AND author_id = 1 ORDER BY year;
+
+-- Г: search.html?title=Хөх&author=3&status=borrowed  (1)
+SELECT title, year FROM book WHERE title LIKE 'Хөх%' AND author_id = 3 AND borrowed = TRUE ORDER BY year;
+
+-- Өөрийн хайлт: search.html?title=&author=&status=borrowed
+SELECT title, year FROM book WHERE borrowed = TRUE ORDER BY year;
