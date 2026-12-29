@@ -2,12 +2,7 @@
 -- BEGIN ... COMMIT дотор: book.borrowed = FALSE, loan-оос түүний мөрийг устга.
 -- Дараа нь шалга: SELECT COUNT(*) FROM book WHERE borrowed = TRUE; (2)
 --               SELECT COUNT(*) FROM loan; (2)
-SELECT title, year, borrowed, author_id FROM book WHERE id = 8;
-
  BEGIN;
-
  UPDATE book SET borrowed = FALSE WHERE id = 8;
-
  DELETE FROM loan  WHERE book_id = 8;
-
  COMMIT;
