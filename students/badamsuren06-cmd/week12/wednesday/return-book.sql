@@ -3,8 +3,11 @@
 -- Дараа нь шалга: SELECT COUNT(*) FROM book WHERE borrowed = TRUE; (2)
 --               SELECT COUNT(*) FROM loan; (2)
  BEGIN;
+
  UPDATE book SET borrowed = FALSE WHERE id = 8;
  DELETE FROM loan  WHERE book_id = 8;
  COMMIT;
+
  SELECT COUNT(*) FROM book WHERE borrowed = TRUE; 
+
  SELECT COUNT(*) FROM loan; 
